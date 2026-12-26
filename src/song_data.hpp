@@ -57,6 +57,7 @@ SongMeta get_song_data(std::string path)
     else
     {
         switch_to_trollmode(paths[0]);
+        sdata.name = "INTERNAL:ERROR";
         return sdata;
     }
 
@@ -82,8 +83,8 @@ SongMeta get_song_data(std::string path)
     if (!worked)
     {
         switch_to_trollmode(paths[1]);
+        sdata.name = "INTERNAL:ERROR";
         return sdata;
-
     }
 
     // parse chart
@@ -111,7 +112,8 @@ SongMeta get_song_data(std::string path)
     else
     {
         switch_to_trollmode(paths[2]);
-        return sdata;
+        sdata.name = "INTERNAL:ERROR";
+        return sdata;    
     }
 
     

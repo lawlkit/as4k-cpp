@@ -72,8 +72,10 @@ void _ready()
 
     csong = sdata.stream;
     notepool = sdata.chart;
-
-    PlayMusicStream(csong);
+    if (sdata.name != "INTERNAL:ERROR")
+    {
+        PlayMusicStream(csong);
+    }
     ready = true;
 }
 

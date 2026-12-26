@@ -20,7 +20,9 @@ void init_game()
 int main(void)
 {
     init_game();
-    PlayState cstate;
+    // this shit is silly but i cant really figure out the 'correct' way rn and i can't be bothered
+    PlayState state0;
+    TrollState state1;
 
     while (!WindowShouldClose())
     {
@@ -28,12 +30,14 @@ int main(void)
         {
             case 0:
             {
-                cstate._process();
+                state0._process();
+                break;
             }
-            //case 1:
-            //{
-            //    TrollState.process();
-            //}
+            case 1:
+            {
+                state1._process();
+                break;
+            }
         }
         
     }
