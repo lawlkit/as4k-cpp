@@ -5,31 +5,39 @@
 
 import json
 
-def parse(p:str):
-    final = ""
+def parse(p:str, starts_with_song_tag:bool):
+    meta = ""
+    chart = ""
     print("beginning parsing process for file " + p)
     with open(p, "r") as f:
-        print("parsing file...")
+        print("parsing chart...")
         loaded = json.load(f)
         data = {}
         
-        if "song" in loaded and loaded["song"] is not str:
+        if starts_with_song_tag:
             data = loaded["song"]
         else:
             data = loaded
 
         for dict in data["notes"]:
             for note in dict["sectionNotes"]:
-                final += str(note[0] / 1000.0) + "/" + str(note[1] % 4) + ";"
+                chart += str(note[0] / 1000.0) + "/" + str(note[1] % 4) + ";"
 
         print("parsing complete!")
 
     with open("chart.as4k", "w") as op:
         print("saving to output file...")
-        op.write(final)
+        op.write(chart)
         print("saved as chart.as4k in the working directory!")
+
+    with open("as4k.meta", "w") as op:
+        print("parsing meta...")
+        meta = loaded["song"] + "\n" + str(loaded["bpm"])
+        print("saving to output file...")
+        op.write(meta)
+        print("saved as as4k.meta in the working directory!")
 
 
 filepath = input("enter the file path to the funkin' chart -> ")
 
-parse(filepath)
+parse(filepath, False) # TODO: make a functional detection system for checking for "song" tag (for KE charts)
