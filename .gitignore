@@ -1,3 +1,4 @@
+#region Default C++ ignore from GitHub Desktop
 # Prerequisites
 *.d
 
@@ -30,3 +31,7 @@
 *.exe
 *.out
 *.app
+#endregion
+
+
+/obj
