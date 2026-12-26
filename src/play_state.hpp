@@ -9,7 +9,6 @@ class PlayState : public State {
 
 private:
 const KeyboardKey BINDS[4] = {KEY_D, KEY_F, KEY_J, KEY_K};
-const std::string CHOSEN_SONG = "blazin";
 const int MAX_NOTES = 50;
 const float HIT_WINDOW = 0.1f;
 
@@ -68,7 +67,7 @@ void handle_input()
 public:
 void _ready()
 {
-    sdata = get_song_data(CHOSEN_SONG);
+    sdata = get_song_data(thesong);
 
     csong = sdata.stream;
     notepool = sdata.chart;
