@@ -33,5 +33,9 @@
 *.app
 #endregion
 
+# build folder
+obj
 
-/obj
+# vscode shloppity shlop
+.vscode
+*.code-workspace
