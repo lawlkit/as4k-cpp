@@ -16,12 +16,20 @@ void init_game()
     // get current path and check for assets folder
     std::string fspath = std::filesystem::current_path().string();
     std::filesystem::path assetspath = std::filesystem::u8path(fspath + "/assets");
+    std::filesystem::path TMP_override_file = std::filesystem::u8path(fspath + "/song_override.txt");
     
     if (!std::filesystem::exists(assetspath))
     {
         trololo_message = "could not locate assets folder";
         mainstate = 1;
     }
+
+    if (std::filesystem::exists(TMP_override_file))
+    {
+        std::ifstream thing(TMP_override_file);
+        std::getline(thing, thesong);
+    }
+    
 
 
     // initialize window w raylib

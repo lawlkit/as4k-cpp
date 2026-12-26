@@ -31,9 +31,7 @@ class SongMeta
 
 void switch_to_trollmode(std::string p)
 {
-    std::string trollmsg = "could not locate file @" + p + "\n";
-    printf(trollmsg.c_str());
-    trololo_message = trollmsg;
+    trololo_message = "could not locate file @" + p;
     mainstate = GameState::TROLOLO;
     return;
 }
@@ -42,6 +40,16 @@ SongMeta get_song_data(std::string path)
 {
     SongMeta sdata;
     std::string paths[3] = {(DPATH + path + FMETA), (DPATH + path + FSONG), (DPATH + path + FCHAR)};
+    
+    // go to troll mode if there is nothing in "thesong" variable
+    if (paths[0] == (DPATH + FMETA))
+    {
+        trololo_message = "no song selected!?\n(do you have a song_override.txt file in root?)\n(yes i know its a shitty menu system)\n(i'll get to it later)";
+        mainstate = GameState::TROLOLO;
+        sdata.name = "INTERNAL:ERROR";
+        return sdata;
+    }
+
 
     // parse meta file
     std::string line;

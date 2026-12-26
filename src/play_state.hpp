@@ -71,9 +71,14 @@ void _ready()
 
     csong = sdata.stream;
     notepool = sdata.chart;
-    if (sdata.name != "INTERNAL:ERROR")
+    
+    if (sdata.name != "INTERNAL:ERROR" && (IsAudioStreamValid(sdata.stream.stream)))
     {
         PlayMusicStream(csong);
+    }
+    else
+    {
+        mainstate = GameState::TROLOLO;
     }
     ready = true;
 }

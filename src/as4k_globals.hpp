@@ -3,7 +3,7 @@
 
 const bool DARK_MODE = true;
 
-std::string thesong = "madness";
+std::string thesong = "";
 
 int mainstate = 0;
 enum GameState {
