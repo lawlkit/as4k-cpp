@@ -1,6 +1,8 @@
 #include <string>
 #pragma once
 
+const bool DARK_MODE = true;
+
 int mainstate = 0;
 enum GameState {
     PLAY,

@@ -15,20 +15,20 @@ int get_note_y(float from, float to, float mult, float receptacle_y)
     return (int)((((from - to) * 1000 * mult) + receptacle_y));
 }
 
-void draw_strumline(int x, int y, int pxspace, int count, bool* knowledge, std::vector<Note> notes, float c_time, float mult)
+void draw_strumline(int x, int y, int pxspace, int count, bool* knowledge, std::vector<Note> notes, float c_time, float mult, Color inactive_col, Color active_col, Color note_col)
 {
     for (int i = 0; i < count; i++)
     {
-        Color col = GRAY;
+        Color col = inactive_col;
         if (knowledge[i])
         {
-            col = BLACK;
+            col = active_col;
         }
         DrawCircle(get_strumline_xpos(x, pxspace, i), y, RECEPTACLE_SIZE/2, col);
 
         for (int n = 0; n < (int)notes.size(); n++)
         {
-            DrawCircle(get_strumline_xpos(x, pxspace, notes[n].lane), get_note_y(c_time, notes[n].time, mult, y), RECEPTACLE_SIZE/2, BLACK);
+            DrawCircle(get_strumline_xpos(x, pxspace, notes[n].lane), get_note_y(c_time, notes[n].time, mult, y), RECEPTACLE_SIZE/2, note_col);
         }
     }
 }

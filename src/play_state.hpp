@@ -2,6 +2,7 @@
 #include "states.hpp"
 #include "song_data.hpp"
 #include "lanes.hpp"
+#include "as4k_globals.hpp"
 #include <vector>
 
 class PlayState : public State {
@@ -95,13 +96,22 @@ void _update()
 
 void _draw()
 {
-    BeginDrawing();
-    ClearBackground(RAYWHITE);
-    DrawText("Another\nStupid\n4K\nRhythm Game", 32, 16, 24, BLACK);
-    DrawText(debug_string.c_str(), 16, 300, 24, BLACK);
-    DrawRectangleGradientH(0, 690, (int)((GetMusicTimePlayed(csong))/(GetMusicTimeLength(csong))*1280),30,BLACK,GRAY);
+    Color back = RAYWHITE;
+    Color fore = BLACK;
 
-    draw_strumline(480, 640, 5, 4, is_down, active_notes, GetMusicTimePlayed(csong), sdata.scroll_mult);
+    if (DARK_MODE)
+    {
+        back = BLACK;
+        fore = RAYWHITE;
+    }
+
+    BeginDrawing();
+    ClearBackground(back);
+    DrawText("Another\nStupid\n4K\nRhythm Game", 32, 16, 24, fore);
+    DrawText(debug_string.c_str(), 16, 300, 24, fore);
+    DrawRectangle(0, 690, (int)((GetMusicTimePlayed(csong))/(GetMusicTimeLength(csong))*1280),30,GRAY);
+
+    draw_strumline(480, 640, 5, 4, is_down, active_notes, GetMusicTimePlayed(csong), sdata.scroll_mult, GRAY, PINK, fore);
     EndDrawing();
 }
 

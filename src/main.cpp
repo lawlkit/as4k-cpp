@@ -6,8 +6,8 @@
 #include "raylib.h"
 #include "as4k_globals.hpp"
 #include "states.hpp"
-#include "play_state.cpp"
-#include "troll_state.cpp"
+#include "play_state.hpp"
+#include "troll_state.hpp"
 
 void init_game()
 {
