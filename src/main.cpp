@@ -1,6 +1,5 @@
 /* AS4K - Another Stupid 4k (Rhythm Game)
 ** made by lawlkit... for fun!
-** first time using raylib or c(++)
 */
 
 #include <filesystem>
