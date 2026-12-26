@@ -3,14 +3,29 @@
 ** first time using raylib or c(++)
 */
 
+#include <filesystem>
 #include "raylib.h"
 #include "as4k_globals.hpp"
 #include "states.hpp"
 #include "play_state.hpp"
 #include "troll_state.hpp"
 
+std::string fspath = std::filesystem::current_path().string();
+
 void init_game()
 {
+    // get current path and check for assets folder
+    std::string fspath = std::filesystem::current_path().string();
+    std::filesystem::path assetspath = std::filesystem::u8path(fspath + "/assets");
+    
+    if (!std::filesystem::exists(assetspath))
+    {
+        trololo_message = "could not locate assets folder";
+        mainstate = 1;
+    }
+
+
+    // initialize window w raylib
     int screen_size[2] = {1280, 720};
     InitWindow(screen_size[0], screen_size[1], "Another Stupid 4K Rhythm Game");
     SetTargetFPS(60);

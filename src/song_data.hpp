@@ -31,7 +31,7 @@ class SongMeta
 
 void switch_to_trollmode(std::string p)
 {
-    std::string trollmsg = "ERROR:: Could not locate file @" + p + "\n";
+    std::string trollmsg = "could not locate file @" + p + "\n";
     printf(trollmsg.c_str());
     trololo_message = trollmsg;
     mainstate = GameState::TROLOLO;
