@@ -37,5 +37,6 @@
 obj
 
 # vscode shloppity shlop
-.vscode
-*.code-workspace
+# .vscode ok turns out i need this
+
+build/external
