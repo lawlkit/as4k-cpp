@@ -39,7 +39,7 @@ def parse(p:str, starts_with_song_tag:bool):
 
     with open("as4k.meta", "w") as op:
         print("parsing meta...")
-        meta = loaded["song"] + "\n" + str(loaded["bpm"])
+        meta = data["song"] + "\n" + str(data["bpm"])
         print("saving to output file...")
         op.write(meta)
         print("saved as as4k.meta in the working directory!")
@@ -47,4 +47,4 @@ def parse(p:str, starts_with_song_tag:bool):
 
 filepath = input("enter the file path to the funkin' chart -> ")
 
-parse(filepath, False) # TODO: make a functional detection system for checking for "song" tag (for KE charts)
+parse(filepath, True) # TODO: make a functional detection system for checking for "song" tag (for KE charts)
