@@ -102,6 +102,7 @@ SongMeta get_song_data(std::string path)
 
     if (chartdat)
     {
+        std::printf("parsing notes...\n");
         while (std::getline(chartdat, cnote_str, ';'))
         {
             std::stringstream cn(cnote_str);
@@ -114,8 +115,9 @@ SongMeta get_song_data(std::string path)
             newnote.lane = std::stoi(c);
 
             sdata.chart.push_back(newnote);
-            std::printf(("parsed note: " + std::to_string(newnote.time) + " / " + std::to_string(newnote.lane) + "\n").c_str());
+            //std::printf(("parsed note: " + std::to_string(newnote.time) + " / " + std::to_string(newnote.lane) + "\n").c_str());
         }
+        std::printf("parsing complete!\n");
     }
     else
     {
