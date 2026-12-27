@@ -24,18 +24,36 @@ int total_spawned = 0;
 
 void handle_notes()
 {
-    // VV this crashes shit; uh oh!
-    if (active_notes.size() < MAX_NOTES && (notepool.size() - total_spawned ) >= MAX_NOTES)
+    if ((active_notes.size() < MAX_NOTES) && ((notepool.size() - total_spawned) != 0))
     {
         active_notes.push_back(notepool[total_spawned]);
         total_spawned++;
     }
 
-    // TODO: despawn notes if they missed their time mark by 1s
+    for (int i = 0; i < active_notes.size(); i++)
+    {
+        if ((GetMusicTimePlayed(csong) - 1.0f) > active_notes[i].time)
+        {
+            active_notes.erase(active_notes.begin() + i);
+        }
+    }
+
 }
 
 void handle_input()
 {
+    if (ROBOT_MODE)
+    {
+        for (int i = 0; i < (int)active_notes.size(); i++)
+        {
+            if (active_notes[i].time <= GetMusicTimePlayed(csong))
+            {
+                active_notes.erase(active_notes.begin() + i);
+            }
+        }
+    }
+    else
+    {
     // this is some fucking ass but i'll fix it later. scanning every note is dumb and smelly.
     bool hit_this_frame[4] = {false, false, false, false};
 
@@ -62,6 +80,7 @@ void handle_input()
     was_down[1] = is_down[1];
     was_down[2] = is_down[2];
     was_down[3] = is_down[3];
+}
 }
 
 public:

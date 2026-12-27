@@ -50,12 +50,12 @@ int main(void)
     {
         switch (mainstate)
         {
-            case 0:
+            case GameState::PLAY:
             {
                 state0._process();
                 break;
             }
-            case 1:
+            case GameState::TROLOLO:
             {
                 state1._process();
                 break;
