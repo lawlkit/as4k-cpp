@@ -2,7 +2,7 @@
 #pragma once
 
 const bool DARK_MODE = true;
-const bool ROBOT_MODE = false;
+bool autoplay = false;
 
 std::string thesong = "";
 

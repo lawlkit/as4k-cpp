@@ -42,9 +42,9 @@ int get_score_from_note(float targtime, float hittime, int curcombo)
 {
     int returnscore = 0;
     std::string debugnote = "within the window";
-    if (hit_within(targtime, hittime, 0.05)) { debugnote = "within 0.05s"; returnscore = NOTE_SCORES[0]; }
-    else if (hit_within(targtime, hittime, 0.6)) { debugnote = "within 0.06s"; returnscore = NOTE_SCORES[1]; }
-    else if (hit_within(targtime, hittime, 0.8)) { debugnote = "within 0.08s"; returnscore = NOTE_SCORES[2]; }
+    if (hit_within(hittime, targtime, 0.05)) { debugnote = "within 0.05s"; returnscore = NOTE_SCORES[0]; }
+    else if (hit_within(hittime, targtime, 0.6)) { debugnote = "within 0.06s"; returnscore = NOTE_SCORES[1]; }
+    else if (hit_within(hittime, targtime, 0.8)) { debugnote = "within 0.08s"; returnscore = NOTE_SCORES[2]; }
     else { returnscore = NOTE_SCORES[3]; }
 
     if (curcombo > 10)
@@ -79,7 +79,7 @@ void handle_notes()
 
 void handle_input()
 {
-    if (ROBOT_MODE)
+    if (autoplay)
     {
         for (int i = 0; i < (int)active_notes.size(); i++)
         {
@@ -91,30 +91,47 @@ void handle_input()
     }
     else
     {
-    // this is some fucking ass but i'll fix it later. scanning every note is dumb and smelly.
+    
     bool hit_this_frame[4] = {false, false, false, false};
 
     is_down[0] = (IsKeyDown(BINDS[0]));
     is_down[1] = (IsKeyDown(BINDS[1]));
     is_down[2] = (IsKeyDown(BINDS[2]));
     is_down[3] = (IsKeyDown(BINDS[3]));
+    
+    int note_process_size = 10 ? active_notes.size() > 10 : active_notes.size();
 
-    for (int i = 0; i < (int)active_notes.size(); i++)
+    for (int i = 0; i < note_process_size; i++)
     {
-        if ((is_down[active_notes[i].lane] && !was_down[active_notes[i].lane]) && 
-            (active_notes[i].time <= (GetMusicTimePlayed(csong) + HIT_WINDOW) && active_notes[i].time >= (GetMusicTimePlayed(csong) - HIT_WINDOW))
-            && (!hit_this_frame[active_notes[i].lane]))
+
+        if (autoplay)
+        {
+            if (active_notes[i].time <= GetMusicTimePlayed(csong))
+            {
+                is_down[active_notes[i].lane] = true;
+                active_notes.erase(active_notes.begin() + i);
+            }
+        }
+
+        else
+        {
+
+        if (
+            (is_down[active_notes[i].lane]) && 
+            //(!was_down[active_notes[i].lane]) && 
+            (active_notes[i].time <= (GetMusicTimePlayed(csong) + HIT_WINDOW) && 
+            active_notes[i].time >= (GetMusicTimePlayed(csong) - HIT_WINDOW)) &&
+            (!hit_this_frame[active_notes[i].lane]))
         {
             combo += 1;
             combo_text_y_offset = COMBO_BUMP;
             score += get_score_from_note(active_notes[i].time, GetMusicTimePlayed(csong), combo);
-            active_notes.erase(active_notes.begin() + i);
             hit_this_frame[active_notes[i].lane] = true;
+            active_notes.erase(active_notes.begin() + i);
         }
     }
+    }
 
-    // trying to set this to was_down = is_down said that was_down wasn't mutable.. which... just.. kind of isnt true? or at least thats how i interpreted it.
-    // im new im new
     was_down[0] = is_down[0];
     was_down[1] = is_down[1];
     was_down[2] = is_down[2];
@@ -138,6 +155,8 @@ void _ready()
     {
         mainstate = GameState::TROLOLO;
     }
+
+    if (autoplay) { printf("autoplay is enabled!\n");}
     ready = true;
 }
 

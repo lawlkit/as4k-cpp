@@ -33,10 +33,7 @@
 *.app
 #endregion
 
-# build folder
+# build folders
 obj
-
-# vscode shloppity shlop
-# .vscode ok turns out i need this
-
 build/external
+/bin

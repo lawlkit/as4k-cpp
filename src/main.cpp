@@ -16,7 +16,7 @@ void init_game()
     // get current path and check for assets folder
     std::string fspath = std::filesystem::current_path().string();
     std::filesystem::path assetspath = std::filesystem::u8path(fspath + "/assets");
-    std::filesystem::path TMP_override_file = std::filesystem::u8path(fspath + "/song_override.txt");
+    std::filesystem::path TMP_override_file = std::filesystem::u8path(fspath + "/launch.txt");
     
     if (!std::filesystem::exists(assetspath))
     {
@@ -28,6 +28,11 @@ void init_game()
     {
         std::ifstream thing(TMP_override_file);
         std::getline(thing, thesong);
+
+        std::string lazy = "";
+        std::getline(thing, lazy);
+        autoplay = (lazy == "autoplay=true");
+
     }
     
 
