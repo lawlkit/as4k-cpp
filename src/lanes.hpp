@@ -5,6 +5,12 @@
 
 const int RECEPTACLE_SIZE = 96;
 
+int get_strumline_xlength(int spacing, int lanecount)
+{
+    int minus1 = lanecount - 1;
+    return (RECEPTACLE_SIZE) + (minus1 * RECEPTACLE_SIZE) + (minus1 * spacing);
+}
+
 int get_strumline_xpos(int origx, int spacing, int lane)
 {
     return origx + (RECEPTACLE_SIZE  / 2) + (lane * RECEPTACLE_SIZE) + (lane * spacing);

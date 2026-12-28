@@ -1,2 +1,2 @@
 csikos
-autoplay=true
+autoplay=false

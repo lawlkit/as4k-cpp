@@ -1,7 +1,6 @@
 #include <string>
 #pragma once
 
-const bool DARK_MODE = true;
 bool autoplay = false;
 
 std::string thesong = "";
