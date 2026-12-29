@@ -63,7 +63,7 @@ int get_score_from_note(float targtime, float hittime, int curcombo)
 
 void handle_notes()
 {
-    int note_process_size = 10 ? active_notes.size() > 10 : active_notes.size();
+    int note_process_size = active_notes.size();
     if ((active_notes.size() < MAX_NOTES) && ((notepool.size() - total_spawned) != 0))
     {
         active_notes.push_back(notepool[total_spawned]);
@@ -86,8 +86,7 @@ void handle_notes()
 
 void handle_input()
 { 
-    std::vector<int> deletion_queue = {};
-    int note_process_size = 10 ? active_notes.size() > 10 : active_notes.size();
+    int note_process_size = active_notes.size();
     bool hit_this_frame[4] = {false, false, false, false};
     float ctime = GetMusicTimePlayed(csong);
     if (autoplay)
@@ -97,7 +96,7 @@ void handle_input()
             if (active_notes[i].time <= ctime)
             {
                 bump_lane_y(active_notes[i].lane, true);
-                deletion_queue.push_back(i);
+                active_notes.erase(active_notes.begin() + i);
             }
         }
     }
@@ -128,7 +127,7 @@ void handle_input()
                             bump_lane_y(active_notes[i].lane, true);
                             score += get_score_from_note(active_notes[i].time, ctime, combo);
                             hit_this_frame[active_notes[i].lane] = true;
-                            deletion_queue.push_back(i);
+                            active_notes.erase(active_notes.begin() + i);
                         }
                     }
                 }
@@ -139,11 +138,6 @@ void handle_input()
                 }
             }
         }
-    }
-
-    for (int i = 0; i < deletion_queue.size(); i++)
-    {
-        active_notes.erase(active_notes.begin() + deletion_queue[i]);
     }
 }
 
