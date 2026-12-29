@@ -8,7 +8,6 @@
 class PlayState : public State {
 
 private:
-const KeyboardKey BINDS[4] = {KEY_D, KEY_F, KEY_J, KEY_K};
 const int MAX_NOTES = 50;
 const float HIT_WINDOW = 0.15f;
 const int MISS_PENALTY = 150;
@@ -94,18 +93,18 @@ void handle_input()
     else
     {
     
-        bool down_this_frame[4] = {IsKeyPressed(BINDS[0]), 
-            IsKeyPressed(BINDS[1]), 
-            IsKeyPressed(BINDS[2]), 
-            IsKeyPressed(BINDS[3])};
+        bool down_this_frame[4] = {IsKeyPressed(keybinds[0]), 
+            IsKeyPressed(keybinds[1]), 
+            IsKeyPressed(keybinds[2]), 
+            IsKeyPressed(keybinds[3])};
 
         bool hit_this_frame[4] = {false, false, false, false};
     
     // for visual indicators
-    is_down[0] = (IsKeyDown(BINDS[0]));
-    is_down[1] = (IsKeyDown(BINDS[1]));
-    is_down[2] = (IsKeyDown(BINDS[2]));
-    is_down[3] = (IsKeyDown(BINDS[3]));
+    is_down[0] = (IsKeyDown(keybinds[0]));
+    is_down[1] = (IsKeyDown(keybinds[1]));
+    is_down[2] = (IsKeyDown(keybinds[2]));
+    is_down[3] = (IsKeyDown(keybinds[3]));
     
     int note_process_size = 5 ? active_notes.size() > 5 : active_notes.size();
 

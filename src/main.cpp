@@ -9,33 +9,69 @@
 #include "play_state.hpp"
 #include "troll_state.hpp"
 
-std::string fspath = std::filesystem::current_path().string();
 
-void init_game()
+void get_init_files()
 {
-    // get current path and check for assets folder
-    std::string fspath = std::filesystem::current_path().string();
-    std::filesystem::path assetspath = std::filesystem::u8path(fspath + "/assets");
-    std::filesystem::path TMP_override_file = std::filesystem::u8path(fspath + "/launch.txt");
+    std::string tmp_string = "";
     
-    if (!std::filesystem::exists(assetspath))
+    // get current path and check for assets folder
+    std::filesystem::path assets_path = std::filesystem::current_path() / std::filesystem::u8path("assets");
+    std::filesystem::path userdata_path = std::filesystem::current_path() / std::filesystem::u8path("user_data");
+    
+    if (!std::filesystem::exists(assets_path))
     {
         trololo_message = "could not locate assets folder";
         mainstate = 1;
     }
 
-    if (std::filesystem::exists(TMP_override_file))
+    if (!std::filesystem::exists(userdata_path))
     {
-        std::ifstream thing(TMP_override_file);
-        std::getline(thing, thesong);
-
-        std::string lazy = "";
-        std::getline(thing, lazy);
-        autoplay = (lazy == "autoplay=true");
-
+        trololo_message = "could not locate userdata folder";
+        mainstate = 1;
     }
-    
 
+    std::filesystem::path launch_conf = userdata_path / std::filesystem::u8path("launch.txt");
+    if (std::filesystem::exists(launch_conf))
+    {
+        std::ifstream filestream(launch_conf);
+        std::getline(filestream, thesong);
+    }
+    else
+    {
+        trololo_message = "could not find launch options\n(sorry!! no menu yet!!)";
+        mainstate = 1;
+    }
+
+    std::filesystem::path user_conf = userdata_path / std::filesystem::u8path("userpref");
+    if (std::filesystem::exists(user_conf))
+    {
+        std::ifstream filestream(user_conf);
+        std::getline(filestream, tmp_string);
+
+        // get keybinds
+        tmp_string.erase(0, 11);
+        std::stringstream binds(tmp_string);
+        for (int i = 0; i < 4; i++)
+        {
+            std::getline(binds, tmp_string, ' ');
+            std::printf((tmp_string + "\n").c_str());
+            keybinds[i] = std::stoi(tmp_string);
+        }
+
+        std::getline(filestream, tmp_string);
+        autoplay = (tmp_string == "autoplay = true");
+    }
+    else
+    {
+        trololo_message = "could not find launch options (sorry!! no menu yet!!)";
+        mainstate = 1;
+    }
+
+}
+
+void init_game()
+{
+    get_init_files();
 
     // initialize window w raylib
     int screen_size[2] = {1280, 720};
