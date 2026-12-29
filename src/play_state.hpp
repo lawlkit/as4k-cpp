@@ -94,14 +94,20 @@ void handle_input()
     else
     {
     
-    bool hit_this_frame[4] = {false, false, false, false};
+        bool down_this_frame[4] = {IsKeyPressed(BINDS[0]), 
+            IsKeyPressed(BINDS[1]), 
+            IsKeyPressed(BINDS[2]), 
+            IsKeyPressed(BINDS[3])};
 
+        bool hit_this_frame[4] = {false, false, false, false};
+    
+    // for visual indicators
     is_down[0] = (IsKeyDown(BINDS[0]));
     is_down[1] = (IsKeyDown(BINDS[1]));
     is_down[2] = (IsKeyDown(BINDS[2]));
     is_down[3] = (IsKeyDown(BINDS[3]));
     
-    int note_process_size = 10 ? active_notes.size() > 10 : active_notes.size();
+    int note_process_size = 5 ? active_notes.size() > 5 : active_notes.size();
 
     for (int i = 0; i < note_process_size; i++)
     {
@@ -119,10 +125,9 @@ void handle_input()
         {
 
         if (
-            //((!was_down[active_notes[i].lane])) && 
-            (is_down[active_notes[i].lane]) && 
             (active_notes[i].time <= (GetMusicTimePlayed(csong) + HIT_WINDOW)) && 
             (active_notes[i].time >= (GetMusicTimePlayed(csong) - HIT_WINDOW)) &&
+            (down_this_frame[active_notes[i].lane]) && 
             (!hit_this_frame[active_notes[i].lane]))
         {
             combo += 1;
@@ -133,11 +138,6 @@ void handle_input()
         }
     }
     }
-
-    was_down[0] = is_down[0];
-    was_down[1] = is_down[1];
-    was_down[2] = is_down[2];
-    was_down[3] = is_down[3];
 }
 }
 
