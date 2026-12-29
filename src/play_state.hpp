@@ -63,14 +63,13 @@ int get_score_from_note(float targtime, float hittime, int curcombo)
 
 void handle_notes()
 {
-    int note_process_size = active_notes.size();
     if ((active_notes.size() < MAX_NOTES) && ((notepool.size() - total_spawned) != 0))
     {
         active_notes.push_back(notepool[total_spawned]);
         total_spawned++;
     }
 
-    for (int i = 0; i < note_process_size; i++)
+    for (int i = 0; i < (int)active_notes.size(); i++)
     {
         if ((GetMusicTimePlayed(csong) - HIT_WINDOW) > active_notes[i].time)
         {
@@ -86,12 +85,11 @@ void handle_notes()
 
 void handle_input()
 { 
-    int note_process_size = active_notes.size();
     bool hit_this_frame[4] = {false, false, false, false};
     float ctime = GetMusicTimePlayed(csong);
     if (autoplay)
     {
-        for (int i = 0; i < note_process_size; i++)
+        for (int i = 0; i < (int)active_notes.size(); i++)
         {
             if (active_notes[i].time <= ctime)
             {
@@ -111,7 +109,7 @@ void handle_input()
         {
             if (down_this_frame[k])
             {
-                for (int i = 0; i < note_process_size; i++)
+                for (int i = 0; i < (int)active_notes.size(); i++)
                 {
                     if (active_notes[i].lane == k)
                     {
