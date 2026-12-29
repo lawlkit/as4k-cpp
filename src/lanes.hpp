@@ -3,7 +3,16 @@
 #include "song_data.hpp"
 #pragma once
 
+// TODO: scrap extra key stuff
+// literally nothing supports it BUT this
+// kind of silly
+
 const int RECEPTACLE_SIZE = 96;
+const int STRUM_BUMP = 8;
+
+int y_offsets[4] = {0, 0, 0, 0};
+Color circle_colors[4] = {GRAY, GRAY, GRAY, GRAY};
+bool last_hit_successful[4] = {false, false, false, false};
 
 int get_strumline_xlength(int spacing, int lanecount)
 {
@@ -21,20 +30,37 @@ int get_note_y(float from, float to, float mult, float receptacle_y)
     return (int)((((from - to) * 1000 * mult) + receptacle_y));
 }
 
-void draw_strumline(int x, int y, int pxspace, int count, bool* knowledge, std::vector<Note> notes, float c_time, float mult, Color inactive_col, Color active_col, Color note_col)
+void bump_lane_y(int lane, bool success)
+{
+    y_offsets[lane] = STRUM_BUMP;
+    last_hit_successful[lane] = success;
+}
+
+void draw_strumline(int x, int y, int pxspace, int count, std::vector<Note> notes, float c_time, float mult)
 {
     for (int i = 0; i < count; i++)
     {
-        Color col = inactive_col;
-        if (knowledge[i])
+        if (y_offsets[i] > 0)
         {
-            col = active_col;
+                y_offsets[i]--;
+                if (last_hit_successful[i])
+                {
+                    circle_colors[i] = ColorLerp(PALETTE[GamePalette::MAIN_ACCENT], PALETTE[GamePalette::INACTIVE], (float)y_offsets[i] / (float)STRUM_BUMP);
+                }
         }
-        DrawCircle(get_strumline_xpos(x, pxspace, i), y, RECEPTACLE_SIZE/2, col);
+        else
+        {
+                circle_colors[i] = PALETTE[GamePalette::INACTIVE];
+        }
+        
 
+        // draw circles
+        DrawCircle(get_strumline_xpos(x, pxspace, i), y + y_offsets[i], RECEPTACLE_SIZE/2, circle_colors[i]);
+
+        // draw notes
         for (int n = 0; n < (int)notes.size(); n++)
         {
-            DrawCircle(get_strumline_xpos(x, pxspace, notes[n].lane), get_note_y(c_time, notes[n].time, mult, y), RECEPTACLE_SIZE/2, note_col);
+            DrawCircle(get_strumline_xpos(x, pxspace, notes[n].lane), get_note_y(c_time, notes[n].time, mult, y), RECEPTACLE_SIZE/2, PALETTE[GamePalette::NOTE]);
         }
     }
 }

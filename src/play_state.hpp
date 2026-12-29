@@ -17,14 +17,18 @@ const float MAX_COMBO_MULT = 2.5f;
 const float COMBO_SIZE = 48.0f; // the combo text
 const float COMBO_SMALL_SIZE = 24.0f; // the +score text
 const int COMBO_BUMP = 10;
-const Color SCORE_COL[7] = {PINK, BLACK, PINK, PURPLE, YELLOW, ORANGE, RED};
+const Color SCORES_PALETTE[7] = {PALETTE[GamePalette::SCORE], 
+                                PALETTE[GamePalette::SCORESPACER],
+                                PALETTE[GamePalette::SCORE], // awesomest note
+                                PALETTE[GamePalette::COOL_NOTE],
+                                PALETTE[GamePalette::OKAY_NOTE],
+                                PALETTE[GamePalette::SHITTY_NOTE],
+                                PALETTE[GamePalette::MISSED_NOTE]};
 
 SongMeta sdata;
 std::string debug_string = "hi";
 Music csong;
 int score = 0;
-bool is_down[4] = {false, false, false, false};
-bool was_down[4] = {false, false, false, false};
 std::vector<Note> notepool;
 std::vector<Note> active_notes;
 int total_spawned = 0;
@@ -59,85 +63,88 @@ int get_score_from_note(float targtime, float hittime, int curcombo)
 
 void handle_notes()
 {
+    int note_process_size = 10 ? active_notes.size() > 10 : active_notes.size();
     if ((active_notes.size() < MAX_NOTES) && ((notepool.size() - total_spawned) != 0))
     {
         active_notes.push_back(notepool[total_spawned]);
         total_spawned++;
     }
 
-    for (int i = 0; i < active_notes.size(); i++)
+    for (int i = 0; i < note_process_size; i++)
     {
         if ((GetMusicTimePlayed(csong) - HIT_WINDOW) > active_notes[i].time)
         {
-            active_notes.erase(active_notes.begin() + i);
             printf(("-" + std::to_string(MISS_PENALTY) + "; missed note!\n").c_str());
             missed += 1;
             combo = 0;
+            score -= 150;
+            active_notes.erase(active_notes.begin() + i);
         }
     }
 
 }
 
 void handle_input()
-{
+{ 
+    std::vector<int> deletion_queue = {};
+    int note_process_size = 10 ? active_notes.size() > 10 : active_notes.size();
+    bool hit_this_frame[4] = {false, false, false, false};
+    float ctime = GetMusicTimePlayed(csong);
     if (autoplay)
     {
-        for (int i = 0; i < (int)active_notes.size(); i++)
+        for (int i = 0; i < note_process_size; i++)
         {
-            if (active_notes[i].time <= GetMusicTimePlayed(csong))
+            if (active_notes[i].time <= ctime)
             {
-                active_notes.erase(active_notes.begin() + i);
+                bump_lane_y(active_notes[i].lane, true);
+                deletion_queue.push_back(i);
             }
         }
     }
     else
     {
-    
         bool down_this_frame[4] = {IsKeyPressed(keybinds[0]), 
-            IsKeyPressed(keybinds[1]), 
-            IsKeyPressed(keybinds[2]), 
-            IsKeyPressed(keybinds[3])};
-
-        bool hit_this_frame[4] = {false, false, false, false};
+                                    IsKeyPressed(keybinds[1]), 
+                                    IsKeyPressed(keybinds[2]), 
+                                    IsKeyPressed(keybinds[3])};
     
-    // for visual indicators
-    is_down[0] = (IsKeyDown(keybinds[0]));
-    is_down[1] = (IsKeyDown(keybinds[1]));
-    is_down[2] = (IsKeyDown(keybinds[2]));
-    is_down[3] = (IsKeyDown(keybinds[3]));
-    
-    int note_process_size = 5 ? active_notes.size() > 5 : active_notes.size();
-
-    for (int i = 0; i < note_process_size; i++)
-    {
-
-        if (autoplay)
+        for (int k = 0; k < 4; k++)
         {
-            if (active_notes[i].time <= GetMusicTimePlayed(csong))
+            if (down_this_frame[k])
             {
-                is_down[active_notes[i].lane] = true;
-                active_notes.erase(active_notes.begin() + i);
+                for (int i = 0; i < note_process_size; i++)
+                {
+                    if (active_notes[i].lane == k)
+                    {
+                        Note cnote = active_notes[i];
+
+                        if (
+                            (cnote.time <= ((ctime + HIT_WINDOW)) && 
+                            (cnote.time >= (ctime - HIT_WINDOW))) 
+                            && !hit_this_frame[k])
+                        {
+                            combo += 1;
+                            combo_text_y_offset = COMBO_BUMP;
+                            bump_lane_y(active_notes[i].lane, true);
+                            score += get_score_from_note(active_notes[i].time, ctime, combo);
+                            hit_this_frame[active_notes[i].lane] = true;
+                            deletion_queue.push_back(i);
+                        }
+                    }
+                }
+
+                if (!hit_this_frame[k])
+                {
+                    bump_lane_y(k, false);
+                }
             }
         }
-
-        else
-        {
-
-        if (
-            (active_notes[i].time <= (GetMusicTimePlayed(csong) + HIT_WINDOW)) && 
-            (active_notes[i].time >= (GetMusicTimePlayed(csong) - HIT_WINDOW)) &&
-            (down_this_frame[active_notes[i].lane]) && 
-            (!hit_this_frame[active_notes[i].lane]))
-        {
-            combo += 1;
-            combo_text_y_offset = COMBO_BUMP;
-            score += get_score_from_note(active_notes[i].time, GetMusicTimePlayed(csong), combo);
-            hit_this_frame[active_notes[i].lane] = true;
-            active_notes.erase(active_notes.begin() + i);
-        }
     }
+
+    for (int i = 0; i < deletion_queue.size(); i++)
+    {
+        active_notes.erase(active_notes.begin() + deletion_queue[i]);
     }
-}
 }
 
 public:
@@ -183,29 +190,27 @@ void _update()
 
 void _draw()
 {
-    Color back = BLACK;
-    Color fore = RAYWHITE;
     int strumline_width = get_strumline_xlength(5, 4);
     int strumline_x = 640 - (get_strumline_xlength(5, 4) * 0.5f);
 
     BeginDrawing();
-    ClearBackground(back);
+    ClearBackground(PALETTE[GamePalette::BACK]);
 
     // game title and debug text
-    DrawText("Another\nStupid\n4K\nRhythm Game", 32, 16, 24, fore);
-    DrawText(debug_string.c_str(), 16, 300, 24, fore);
+    DrawText("Another\nStupid\n4K\nRhythm Game", 32, 16, 24, PALETTE[GamePalette::FORE]);
+    DrawText(debug_string.c_str(), 16, 300, 24, PALETTE[GamePalette::FORE]);
 
     // music progress bar (disabled for now)
     //DrawRectangle(448, 0, 32, (int)((GetMusicTimePlayed(csong))/(GetMusicTimeLength(csong))*720),RAYWHITE);
 
     // side bars
-    DrawRectangleGradientH(strumline_x - 8, 0, 8, 720, PINK, BLACK);
-    DrawRectangleGradientH(strumline_x + strumline_width, 0, 8, 720, BLACK, PINK);
-    DrawRectangleGradientH(strumline_x - 24, 0, 16, 720, BLACK, PINK);
-    DrawRectangleGradientH(strumline_x + strumline_width + 8, 0, 16, 720, PINK, BLACK);
+    DrawRectangleGradientH(strumline_x - 8, 0, 8, 720, PALETTE[GamePalette::MAIN_ACCENT], PALETTE[GamePalette::BACK]);
+    DrawRectangleGradientH(strumline_x + strumline_width, 0, 8, 720, PALETTE[GamePalette::BACK], PALETTE[GamePalette::MAIN_ACCENT]);
+    DrawRectangleGradientH(strumline_x - 24, 0, 16, 720, PALETTE[GamePalette::BACK], PALETTE[GamePalette::MAIN_ACCENT]);
+    DrawRectangleGradientH(strumline_x + strumline_width + 8, 0, 16, 720, PALETTE[GamePalette::MAIN_ACCENT], PALETTE[GamePalette::BACK]);
 
     // strumline
-    draw_strumline(strumline_x, 640, 5, 4, is_down, active_notes, GetMusicTimePlayed(csong), sdata.scroll_mult, GRAY, PINK, fore);
+    draw_strumline(strumline_x, 640, 5, 4, active_notes, GetMusicTimePlayed(csong), sdata.scroll_mult);
 
     // combo text
     std::string combo_text = "";
@@ -237,7 +242,7 @@ void _draw()
             strumline_x + 32 + strumline_width, 
             200 + (i * (48 + 5)), 
             48, 
-            SCORE_COL[i]);
+            SCORES_PALETTE[i]);
     }
 
     EndDrawing();
