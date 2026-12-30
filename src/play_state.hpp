@@ -146,6 +146,7 @@ void _ready()
 
     csong = sdata.stream;
     notepool = sdata.chart;
+    csong.looping = false;
     
     if (sdata.name != "INTERNAL:ERROR" && (IsAudioStreamValid(sdata.stream.stream)))
     {
