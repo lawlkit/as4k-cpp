@@ -8,6 +8,7 @@
             "name": "Debug",
             "type": "cppdbg",
             "request": "launch",
+            "program": "${workspaceFolder}/bin/Debug/as4k-cpp",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
@@ -22,21 +23,18 @@
               }
             ],
             "windows": {
-              "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}.exe",
-              "miDebuggerPath": "gdb.exe"
+              "miDebuggerPath": "C:/raylib/mingw/bin/gdb.exe",
             },
             "osx": {
-              "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}",
               "MIMode": "lldb"
             },
             "linux": {
-              "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}",
               "miDebuggerPath": "/usr/bin/gdb",
             },
             "preLaunchTask": "build debug"
           },
           {
-            "name": "Debug NoPremake",
+            "name": "Run",
             "type": "cppdbg",
             "request": "launch",
             "args": [],
@@ -44,48 +42,16 @@
             "cwd": "${workspaceFolder}",
             "environment": [],
             "externalConsole": false,
+            "program": "${workspaceFolder}/game",
             "MIMode": "gdb",
-            "setupCommands": [
-              {
-                "description": "Enable pretty-printing for gdb",
-                "text": "-enable-pretty-printing",
-                "ignoreFailures": false
-              }
-            ],
             "windows": {
-              "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}.exe",
-              "miDebuggerPath": "gdb.exe"
+              "program": "${workspaceFolder}/game.exe",
+              "miDebuggerPath": "C:/raylib/mingw/bin/gdb.exe"
             },
             "osx": {
-              "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}",
               "MIMode": "lldb"
             },
             "linux": {
-              "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}",
-              "miDebuggerPath": "/usr/bin/gdb",
-            },
-            "preLaunchTask": "build debug no premake"
-          },
-          {
-            "name": "Run Release",
-            "type": "cppdbg",
-            "request": "launch",
-            "args": [],
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "gdb",
-            "windows": {
-              "program": "${workspaceFolder}/bin/Release/${workspaceFolderBasename}.exe",
-              "miDebuggerPath": "gdb.exe"
-            },
-            "osx": {
-              "program": "${workspaceFolder}/bin/Release/${workspaceFolderBasename}",
-              "MIMode": "lldb"
-            },
-            "linux": {
-              "program": "${workspaceFolder}/bin/Release/${workspaceFolderBasename}",
               "miDebuggerPath": "/usr/bin/gdb"
             },
             "preLaunchTask": "build release",

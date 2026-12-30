@@ -3,8 +3,8 @@
         {
             "name": "Win32",
             "includePath": [
-                "${workspaceFolder}/build/external/raylib-master/src/**",
-                "${workspaceFolder}/src/**"
+                "C:/raylib/raylib/src/**",
+                "${workspaceFolder}/**"
             ],
             "defines": [
                 "_DEBUG",
@@ -13,15 +13,16 @@
                 "GRAPHICS_API_OPENGL_33",
                 "PLATFORM_DESKTOP"
             ],
-            "cStandard": "c17",
-            "cppStandard": "c++17",
+            "compilerPath": "C:/raylib/mingw/bin/gcc.exe",
+            "cStandard": "c99",
+            "cppStandard": "c++14",
             "intelliSenseMode": "gcc-x64"
         },
         {
             "name": "Mac",
             "includePath": [
-                "${workspaceFolder}/build/external/raylib-master/src/**",
-                "${workspaceFolder}/src/**"
+                "<path_to_raylib>/src/**",
+                "${workspaceFolder}/**"
             ],
             "defines": [
                 "_DEBUG",
@@ -31,18 +32,18 @@
                 "PLATFORM_DESKTOP"
             ],
             "macFrameworkPath": [
-                "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks"
+                "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.13.sdk/System/Library/Frameworks"
             ],
             "compilerPath": "/usr/bin/clang",
-            "cStandard": "c17",
-            "cppStandard": "c++17",
+            "cStandard": "c11",
+            "cppStandard": "c++14",
             "intelliSenseMode": "clang-x64"
         },
         {
             "name": "Linux",
             "includePath": [
-                "${workspaceFolder}/build/external/raylib-master/src/**",
-                "${workspaceFolder}/src/**"
+                "<path_to_raylib>/src/**",
+                "${workspaceFolder}/**"
             ],
             "defines": [
                 "_DEBUG",
@@ -51,9 +52,9 @@
                 "GRAPHICS_API_OPENGL_33",
                 "PLATFORM_DESKTOP"
             ],
-            "compilerPath": "/usr/bin/clang",
-            "cStandard": "c17",
-            "cppStandard": "c++17",
+            "compilerPath": "usr/bin/clang",
+            "cStandard": "c11",
+            "cppStandard": "c++14",
             "intelliSenseMode": "clang-x64"
 
         }
