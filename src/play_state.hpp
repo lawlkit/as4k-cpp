@@ -37,6 +37,7 @@ int combo_text_y_offset = 0;
 int last_score_gain = 0;
 int hit_note_types[4] = {0, 0, 0, 0};
 int missed = 0;
+Texture2D background_image;
 
 bool hit_within(float song_pos, float target_time, float window)
 {
@@ -151,6 +152,7 @@ void _ready()
     if (sdata.name != "INTERNAL:ERROR" && (IsAudioStreamValid(sdata.stream.stream)))
     {
         PlayMusicStream(csong);
+        SetMusicVolume(csong, 0.42f);
     }
     else
     {
@@ -158,6 +160,10 @@ void _ready()
     }
 
     if (autoplay) { printf("autoplay is enabled!\n");}
+
+    // load bg image
+    background_image = LoadTexture("assets/perfect_hue_1.png");
+
     ready = true;
 }
 
@@ -189,6 +195,9 @@ void _draw()
     BeginDrawing();
     ClearBackground(PALETTE[GamePalette::BACK]);
 
+    // background image
+    DrawTexture(background_image, 0,0, WHITE);
+
     // game title and debug text
     DrawText("Another\nStupid\n4K\nRhythm Game", 32, 16, 24, PALETTE[GamePalette::FORE]);
     DrawText(debug_string.c_str(), 16, 300, 24, PALETTE[GamePalette::FORE]);
@@ -196,14 +205,8 @@ void _draw()
     // music progress bar (disabled for now)
     //DrawRectangle(448, 0, 32, (int)((GetMusicTimePlayed(csong))/(GetMusicTimeLength(csong))*720),RAYWHITE);
 
-    // side bars
-    DrawRectangleGradientH(strumline_x - 8, 0, 8, 720, PALETTE[GamePalette::MAIN_ACCENT], PALETTE[GamePalette::BACK]);
-    DrawRectangleGradientH(strumline_x + strumline_width, 0, 8, 720, PALETTE[GamePalette::BACK], PALETTE[GamePalette::MAIN_ACCENT]);
-    DrawRectangleGradientH(strumline_x - 24, 0, 16, 720, PALETTE[GamePalette::BACK], PALETTE[GamePalette::MAIN_ACCENT]);
-    DrawRectangleGradientH(strumline_x + strumline_width + 8, 0, 16, 720, PALETTE[GamePalette::MAIN_ACCENT], PALETTE[GamePalette::BACK]);
-
     // strumline
-    draw_strumline(strumline_x, 640, 5, 4, active_notes, GetMusicTimePlayed(csong), sdata.scroll_mult);
+    draw_strumline(strumline_x, 640, 5, 4, active_notes, GetMusicTimePlayed(csong), sdata.scroll_mult, true);
 
     // combo text
     std::string combo_text = "";

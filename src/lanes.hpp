@@ -1,3 +1,4 @@
+#include "as4k_globals.hpp"
 #include "raylib.h"
 #include <vector>
 #include "song_data.hpp"
@@ -12,6 +13,7 @@ const int STRUM_BUMP = 8;
 
 const Color CIRCLE_COL[4] = {PALETTE[GamePalette::NOTE0], PALETTE[GamePalette::NOTE1], PALETTE[GamePalette::NOTE2], PALETTE[GamePalette::NOTE3]};
 
+int last_hit_lane = 0;
 
 int y_offsets[4] = {0, 0, 0, 0};
 Color circle_colors[4] = {GRAY, GRAY, GRAY, GRAY};
@@ -37,10 +39,26 @@ void bump_lane_y(int lane, bool success)
 {
     y_offsets[lane] = STRUM_BUMP;
     last_hit_successful[lane] = success;
+
+    if (success)
+    {
+        last_hit_lane = lane;
+    }
 }
 
-void draw_strumline(int x, int y, int pxspace, int count, std::vector<Note> notes, float c_time, float mult)
+void draw_strumline(int x, int y, int pxspace, int count, std::vector<Note> notes, float c_time, float mult, bool dynamic_sidebars)
 {
+
+    Color sidebar_col = dynamic_sidebars ? CIRCLE_COL[last_hit_lane] : PALETTE[GamePalette::MAIN_ACCENT];
+
+    DrawRectangle(x - 8, 0, get_strumline_xlength(pxspace, count) + 16, 720, PALETTE[GamePalette::BACK]);
+    
+    // draw sidebars
+    DrawRectangleGradientH(x - 8, 0, 8, 720, sidebar_col, PALETTE[GamePalette::TRANSPARENCY_BLACK]);
+    DrawRectangleGradientH(x + get_strumline_xlength(pxspace, count), 0, 8, 720, PALETTE[GamePalette::TRANSPARENCY_BLACK], sidebar_col);
+    DrawRectangleGradientH(x - 24, 0, 16, 720, PALETTE[GamePalette::TRANSPARENCY_BLACK], sidebar_col);
+    DrawRectangleGradientH(x + get_strumline_xlength(pxspace, count) + 8, 0, 16, 720, sidebar_col, PALETTE[GamePalette::TRANSPARENCY_BLACK]);
+
     for (int i = 0; i < count; i++)
     {
         if (y_offsets[i] > 0)
@@ -55,7 +73,6 @@ void draw_strumline(int x, int y, int pxspace, int count, std::vector<Note> note
         {
                 circle_colors[i] = PALETTE[GamePalette::INACTIVE];
         }
-        
 
         // draw circles
         DrawCircle(get_strumline_xpos(x, pxspace, i), y + y_offsets[i], RECEPTACLE_SIZE/2, circle_colors[i]);
