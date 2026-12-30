@@ -3,8 +3,8 @@
 #include <vector>
 #include "as4k_globals.hpp"
 #include "states.hpp"
-#include "trololo_aud.h"
-#include "trololo_img.h"
+#include "embedded_assets/trololo_aud.h"
+#include "embedded_assets/trololo_img.h"
 
 
 class TrollState : public State {

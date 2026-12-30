@@ -42,6 +42,56 @@
       "-std=c++20",
       "-c",
       "-o",
+      "obj/x64/Debug/as4k-cpp/trololo_aud.o",
+      "src/embedded_assets/trololo_aud.h"
+    ],
+    "directory": "/home/gamer/Documents/GitHub/as4k-cpp/",
+    "file": "/home/gamer/Documents/GitHub/as4k-cpp/src/embedded_assets/trololo_aud.h",
+    "output": "/home/gamer/Documents/GitHub/as4k-cpp/obj/x64/Debug/as4k-cpp/trololo_aud.o"
+  },
+  {
+    "arguments": [
+      "g++",
+      "-MD",
+      "-MP",
+      "-DDEBUG",
+      "-DPLATFORM_DESKTOP",
+      "-DGRAPHICS_API_OPENGL_33",
+      "-D_GLFW_X11",
+      "-Isrc",
+      "-Iinclude",
+      "-Ibuild/external/raylib-master/src",
+      "-m64",
+      "-Wshadow",
+      "-g",
+      "-std=c++20",
+      "-c",
+      "-o",
+      "obj/x64/Debug/as4k-cpp/trololo_img.o",
+      "src/embedded_assets/trololo_img.h"
+    ],
+    "directory": "/home/gamer/Documents/GitHub/as4k-cpp/",
+    "file": "/home/gamer/Documents/GitHub/as4k-cpp/src/embedded_assets/trololo_img.h",
+    "output": "/home/gamer/Documents/GitHub/as4k-cpp/obj/x64/Debug/as4k-cpp/trololo_img.o"
+  },
+  {
+    "arguments": [
+      "g++",
+      "-MD",
+      "-MP",
+      "-DDEBUG",
+      "-DPLATFORM_DESKTOP",
+      "-DGRAPHICS_API_OPENGL_33",
+      "-D_GLFW_X11",
+      "-Isrc",
+      "-Iinclude",
+      "-Ibuild/external/raylib-master/src",
+      "-m64",
+      "-Wshadow",
+      "-g",
+      "-std=c++20",
+      "-c",
+      "-o",
       "obj/x64/Debug/as4k-cpp/lanes.o",
       "src/lanes.hpp"
     ],
@@ -148,56 +198,6 @@
     "directory": "/home/gamer/Documents/GitHub/as4k-cpp/",
     "file": "/home/gamer/Documents/GitHub/as4k-cpp/src/troll_state.hpp",
     "output": "/home/gamer/Documents/GitHub/as4k-cpp/obj/x64/Debug/as4k-cpp/troll_state.o"
-  },
-  {
-    "arguments": [
-      "g++",
-      "-MD",
-      "-MP",
-      "-DDEBUG",
-      "-DPLATFORM_DESKTOP",
-      "-DGRAPHICS_API_OPENGL_33",
-      "-D_GLFW_X11",
-      "-Isrc",
-      "-Iinclude",
-      "-Ibuild/external/raylib-master/src",
-      "-m64",
-      "-Wshadow",
-      "-g",
-      "-std=c++20",
-      "-c",
-      "-o",
-      "obj/x64/Debug/as4k-cpp/trololo_aud.o",
-      "src/trololo_aud.h"
-    ],
-    "directory": "/home/gamer/Documents/GitHub/as4k-cpp/",
-    "file": "/home/gamer/Documents/GitHub/as4k-cpp/src/trololo_aud.h",
-    "output": "/home/gamer/Documents/GitHub/as4k-cpp/obj/x64/Debug/as4k-cpp/trololo_aud.o"
-  },
-  {
-    "arguments": [
-      "g++",
-      "-MD",
-      "-MP",
-      "-DDEBUG",
-      "-DPLATFORM_DESKTOP",
-      "-DGRAPHICS_API_OPENGL_33",
-      "-D_GLFW_X11",
-      "-Isrc",
-      "-Iinclude",
-      "-Ibuild/external/raylib-master/src",
-      "-m64",
-      "-Wshadow",
-      "-g",
-      "-std=c++20",
-      "-c",
-      "-o",
-      "obj/x64/Debug/as4k-cpp/trololo_img.o",
-      "src/trololo_img.h"
-    ],
-    "directory": "/home/gamer/Documents/GitHub/as4k-cpp/",
-    "file": "/home/gamer/Documents/GitHub/as4k-cpp/src/trololo_img.h",
-    "output": "/home/gamer/Documents/GitHub/as4k-cpp/obj/x64/Debug/as4k-cpp/trololo_img.o"
   },
   {
     "arguments": [
