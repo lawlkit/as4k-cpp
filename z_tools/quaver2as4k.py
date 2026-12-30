@@ -32,7 +32,7 @@ def parse(p:str):
             lanestr = get_direct_value(qua_lines[i+1], "  Lane: ")
             lanestr = str(int(lanestr) - 1)
 
-            notestr = timingstr + "/" + lanestr + ";"
+            notestr = timingstr + "/" + lanestr + " "
             if notestr in existing_notes:
                 print("duplicate note found! > note " + notestr + "\ndiscarding...")
             else:  

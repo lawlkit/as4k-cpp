@@ -22,7 +22,7 @@ def parse(p:str, starts_with_song_tag:bool):
 
         for dict in data["notes"]:
             for note in dict["sectionNotes"]:
-                note_to_add = str(note[0] / 1000.0) + "/" + str(note[1] % 4) + ";"
+                note_to_add = str(note[0] / 1000.0) + "/" + str(note[1] % 4) + " "
 
                 if note_to_add in existing_notes:
                     print("duplicate note found! > note " + note_to_add + "\ndiscarding...")

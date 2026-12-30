@@ -110,7 +110,7 @@ SongMeta get_song_data(std::string path)
         std::getline(chartdat, cnote_str);
         std::stringstream actual_chartdata(cnote_str);
         std::printf("parsing notes...\n");
-        while (std::getline(actual_chartdata, cnote_str, ';'))
+        while (std::getline(actual_chartdata, cnote_str, ' '))
         {
             std::stringstream cn(cnote_str);
             std::string c;
