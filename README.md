@@ -1,5 +1,3 @@
- clop ai... make me a read me. make no mistakes
-
 # AS4K (Another Stupid 4K Rhythm Game)
 ### this project is not intended to be uber duber user friendly nor is it intended to be a fully feature-complete vidjagame!! i am just having fun and experimenting!!!
   
