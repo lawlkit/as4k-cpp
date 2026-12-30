@@ -1,5 +1,6 @@
 #include <string>
 #include <iostream>
+#include <filesystem>
 #include <fstream>
 #include <vector>
 #include <sstream>
@@ -11,6 +12,7 @@ const std::string DPATH = "assets/songdata/";
 const std::string FSONG = "/song";
 const std::string FMETA = "/as4k.meta";
 const std::string FCHAR = "/chart.as4k";
+const std::string FBACK = "/songback.png";
 
 class Note
 {
@@ -25,6 +27,7 @@ class SongMeta
     std::string name = "unset";
     float bpm = 0.0f;
     Music stream;
+    Texture2D background_image = {};
     std::vector<Note> chart;
     float scroll_mult = 1.0f;
 };
@@ -39,7 +42,7 @@ void switch_to_trollmode(std::string p)
 SongMeta get_song_data(std::string path)
 {
     SongMeta sdata;
-    std::string paths[3] = {(DPATH + path + FMETA), (DPATH + path + FSONG), (DPATH + path + FCHAR)};
+    std::string paths[4] = {(DPATH + path + FMETA), (DPATH + path + FSONG), (DPATH + path + FCHAR), (DPATH + path + FBACK)};
     
     // go to troll mode if there is nothing in "thesong" variable
     if (paths[0] == (DPATH + FMETA))
@@ -102,8 +105,12 @@ SongMeta get_song_data(std::string path)
 
     if (chartdat)
     {
+        std::getline(chartdat, cnote_str);
+        sdata.scroll_mult = std::stof(cnote_str);
+        std::getline(chartdat, cnote_str);
+        std::stringstream actual_chartdata(cnote_str);
         std::printf("parsing notes...\n");
-        while (std::getline(chartdat, cnote_str, ';'))
+        while (std::getline(actual_chartdata, cnote_str, ';'))
         {
             std::stringstream cn(cnote_str);
             std::string c;
@@ -124,6 +131,12 @@ SongMeta get_song_data(std::string path)
         switch_to_trollmode(paths[2]);
         sdata.name = "INTERNAL:ERROR";
         return sdata;    
+    }
+
+    // get image
+    if (std::filesystem::exists(paths[3]))
+    {
+        sdata.background_image = LoadTexture(paths[3].c_str());
     }
 
     

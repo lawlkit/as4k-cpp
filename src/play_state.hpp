@@ -162,7 +162,7 @@ void _ready()
     if (autoplay) { printf("autoplay is enabled!\n");}
 
     // load bg image
-    background_image = LoadTexture("assets/perfect_hue_1.png");
+    background_image = sdata.background_image;
 
     ready = true;
 }
