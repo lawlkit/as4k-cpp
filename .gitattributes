@@ -2,4 +2,4 @@
 * text=auto
 
 # do not include embedded assets in pretty color bar
-src/embedded_assets/* linguist-vendored 
+src/embedded_assets/* linguist-detectable=false
