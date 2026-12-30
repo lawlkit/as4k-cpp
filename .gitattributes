@@ -1,4 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 
-src/embedded_assets/* linguist-generated # do not include embedded assets in pretty color bar
+# do not include embedded assets in pretty color bar
+src/embedded_assets/* linguist-generated 
