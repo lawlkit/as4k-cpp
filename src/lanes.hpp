@@ -11,8 +11,6 @@
 const int RECEPTACLE_SIZE = 96;
 const int STRUM_BUMP = 8;
 
-const Color CIRCLE_COL[4] = {PALETTE[GamePalette::NOTE0], PALETTE[GamePalette::NOTE1], PALETTE[GamePalette::NOTE2], PALETTE[GamePalette::NOTE3]};
-
 int last_hit_lane = 0;
 
 int y_offsets[4] = {0, 0, 0, 0};
@@ -49,7 +47,7 @@ void bump_lane_y(int lane, bool success)
 void draw_strumline(int x, int y, int pxspace, int count, std::vector<Note> notes, float c_time, float mult, bool dynamic_sidebars)
 {
 
-    Color sidebar_col = dynamic_sidebars ? CIRCLE_COL[last_hit_lane] : PALETTE[GamePalette::MAIN_ACCENT];
+    Color sidebar_col = dynamic_sidebars ? note_palette[last_hit_lane] : PALETTE[GamePalette::MAIN_ACCENT];
 
     DrawRectangle(x - 8, 0, get_strumline_xlength(pxspace, count) + 16, 720, PALETTE[GamePalette::BACK]);
     
@@ -66,7 +64,7 @@ void draw_strumline(int x, int y, int pxspace, int count, std::vector<Note> note
                 y_offsets[i]--;
                 if (last_hit_successful[i])
                 {
-                    circle_colors[i] = ColorLerp(CIRCLE_COL[i], PALETTE[GamePalette::INACTIVE], (float)y_offsets[i] / (float)STRUM_BUMP);
+                    circle_colors[i] = ColorLerp(note_palette[i], PALETTE[GamePalette::INACTIVE], (float)y_offsets[i] / (float)STRUM_BUMP);
                 }
         }
         else
@@ -80,7 +78,7 @@ void draw_strumline(int x, int y, int pxspace, int count, std::vector<Note> note
         // draw notes
         for (int n = 0; n < (int)notes.size(); n++)
         {
-            DrawCircle(get_strumline_xpos(x, pxspace, notes[n].lane), get_note_y(c_time, notes[n].time, mult, y), RECEPTACLE_SIZE/2, CIRCLE_COL[notes[n].lane]);
+            DrawCircle(get_strumline_xpos(x, pxspace, notes[n].lane), get_note_y(c_time, notes[n].time, mult, y), RECEPTACLE_SIZE/2, note_palette[notes[n].lane]);
         }
     }
 }

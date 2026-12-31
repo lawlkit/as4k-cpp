@@ -1,2 +1,6 @@
 keybinds = 68 70 74 75
-autoplay = false
+autoplay = true
+col0 = 255 0 255
+col1 = 0 255 255
+col2 = 255 0 255
+col3 = 255 0 0

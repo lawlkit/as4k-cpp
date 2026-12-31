@@ -3,6 +3,8 @@
 */
 
 #include <filesystem>
+#include <string>
+#include <vector>
 #include "raylib.h"
 #include "as4k_globals.hpp"
 #include "states.hpp"
@@ -50,16 +52,37 @@ void get_init_files()
 
         // get keybinds
         tmp_string.erase(0, 11);
-        std::stringstream binds(tmp_string);
+        std::stringstream stream(tmp_string);
         for (int i = 0; i < 4; i++)
         {
-            std::getline(binds, tmp_string, ' ');
+            std::getline(stream, tmp_string, ' ');
             std::printf((tmp_string + "\n").c_str());
             keybinds[i] = std::stoi(tmp_string);
         }
 
         std::getline(filestream, tmp_string);
         autoplay = (tmp_string == "autoplay = true");
+        
+        for (int i = 0; i < 4; i++)
+        {
+            Color tcol;
+            std::getline(filestream, tmp_string);
+            tmp_string.erase(0, 7);
+            std::printf((tmp_string+ "\n").c_str());
+            std::getline(stream, tmp_string, ' ');
+            tcol.r = std::stoi(tmp_string);
+            std::getline(stream, tmp_string, ' ');
+            tcol.g = std::stoi(tmp_string);
+            std::getline(stream, tmp_string, ' ');
+            tcol.b = std::stoi(tmp_string);
+
+            tcol.a = 255;
+
+            note_palette[i] = tcol;
+
+            std::printf(std::to_string(tcol.r).c_str());
+        }
+
     }
     else
     {
