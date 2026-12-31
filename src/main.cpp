@@ -68,12 +68,13 @@ void get_init_files()
             Color tcol;
             std::getline(filestream, tmp_string);
             tmp_string.erase(0, 7);
+            std::stringstream seam(tmp_string);
             std::printf((tmp_string+ "\n").c_str());
-            std::getline(stream, tmp_string, ' ');
+            std::getline(seam, tmp_string, ' ');
             tcol.r = std::stoi(tmp_string);
-            std::getline(stream, tmp_string, ' ');
+            std::getline(seam, tmp_string, ' ');
             tcol.g = std::stoi(tmp_string);
-            std::getline(stream, tmp_string, ' ');
+            std::getline(seam, tmp_string, ' ');
             tcol.b = std::stoi(tmp_string);
 
             tcol.a = 255;
